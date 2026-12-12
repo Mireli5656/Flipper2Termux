@@ -3,7 +3,7 @@ import os
 import subprocess
 import sys
 
-from . import ir, usb
+from . import ir, nfc, usb
 
 
 def main():
@@ -27,9 +27,13 @@ def run(argv):
     remote.add_argument("name", nargs="?")
     sub.add_parser("info", help="show info of a connected Flipper")
     sub.add_parser("cli", help="run a Flipper CLI command").add_argument("command")
+    reader = sub.add_parser("nfc", help="read NFC tags (NDEF)")
+    reader.add_argument("mode", choices=["read"])
     args = parser.parse_args(argv)
 
-    if args.action == "info":
+    if args.action == "nfc":
+        nfc.read()
+    elif args.action == "info":
         usb.run("info device")
     elif args.action == "cli":
         usb.run(args.command)
