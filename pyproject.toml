@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flipper2termux"
+version = "0.1.0"
+description = "Flipper Zero-style tools for Termux"
+requires-python = ">=3.9"
+
+[project.scripts]
+f2t = "flipper2termux.cli:main"
+
+[tool.setuptools]
+packages = ["flipper2termux"]
